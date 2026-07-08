@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>English For Dominican - Daily Routine</title>
+<style>
+  /* eXeLearning Simulated Theme */
+  :root {
+    --exe-header: #2c3e50;
+    --exe-bg: #f5f5f5;
+    --exe-border: #d4d4d4;
+    --exe-idevice-header: #f0f0f0;
+    --exe-text: #333333;
+    --exe-link: #0066cc;
+    --exe-green: #27ae60;
+    --exe-blue: #2f80ed;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background-color: var(--exe-bg);
+    color: var(--exe-text);
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* Header Simulation */
+  #header-bar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: var(--exe-header);
+    color: white;
+    padding: 15px 25px;
+    font-size: 22px;
+    font-weight: bold;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  }
+  #header-bar span { font-size: 14px; font-weight: normal; margin-left: 15px; color: #bdc3c7; }
+
+  /* Sidebar (Node Menu) */
+  #nav-sidebar {
+    width: 260px;
+    background: #ffffff;
+    border-right: 1px solid var(--exe-border);
+    position: fixed;
+    top: 58px; bottom: 0; left: 0;
+    overflow-y: auto;
+    padding: 20px 10px;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+  }
+  #nav-sidebar ul { list-style: none; padding: 0; margin: 0; }
+  #nav-sidebar li { margin-bottom: 5px; }
+  #nav-sidebar a {
+    display: block;
+    padding: 10px 15px;
+    color: var(--exe-link);
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: background 0.2s;
+    font-size: 14px;
+  }
+  #nav-sidebar a:hover { background: #eaf2fa; }
+  #nav-sidebar a.active { background: #d9e6f2; color: #004499; }
+
+  /* Main Content Area */
+  #main-content {
+    margin-left: 260px;
+    margin-top: 58px;
+    padding: 30px;
+    width: calc(100% - 260px);
+    box-sizing: border-box;
+  }
+  .content-wrapper { max-width: 900px; margin: 0 auto; }
+
+  /* iDevices Structure */
+  .iDevice {
+    background: #ffffff;
+    border: 1px solid var(--exe-border);
+    border-radius: 5px;
+    margin-bottom: 25px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  }
+  .iDeviceTitle {
+    background: var(--exe-idevice-header);
+    padding: 12px 20px;
+    border-bottom: 1px solid var(--exe-border);
+    border-radius: 5px 5px 0 0;
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--exe-header);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .iDevice_inner { padding: 25px; line-height: 1.6; }
+
+  /* Cover / Hero */
+  .cover-iDevice { border: none; box-shadow: 0 4px 16px rgba(0,0,0,0.12); }
+  .hero {
+    position: relative;
+    border-radius: 5px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #aee1f9 0%, #cdeffb 55%, #fdf3d0 100%);
+    padding: 0;
+  }
+  .hero-inner {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 35px 35px 25px;
+    flex-wrap: wrap;
+  }
+  .hero-text { flex: 1 1 320px; }
+  .hero-text h1 {
+    margin: 0 0 10px;
+    font-size: 32px;
+    color: #17324a;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+  }
+  .hero-text p { font-size: 16px; color: #2c3e50; margin: 6px 0; }
+  .hero-badges { margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .hero-badge {
+    background: rgba(255,255,255,0.75);
+    border: 1px solid rgba(44,62,80,0.15);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: bold;
+    color: #17324a;
+  }
+  .hero-svg-wrap { flex: 1 1 300px; min-width: 260px; display: flex; justify-content: center; }
+  .hero-footer {
+    background: rgba(255,255,255,0.55);
+    padding: 12px 35px;
+    font-size: 13px;
+    color: #34495e;
+    border-top: 1px solid rgba(0,0,0,0.05);
+  }
+  .teachers-card {
+    background: #ffffff;
+    margin: 0 20px 20px;
+    padding: 18px 22px;
+    border-radius: 10px;
+    border: 1px solid #e7edf3;
+    box-shadow: 0 2px 6px rgba(23,50,74,0.06);
+  }
+  .teachers-title { margin: 0 0 12px; font-size: 16px; color: #17324a; }
+  .teachers-grid { display: flex; gap: 16px; flex-wrap: wrap; }
+  .teacher-chip {
+    display: flex; align-items: center; gap: 10px;
+    background: #f7fafc; border: 1px solid #e7edf3; border-radius: 999px;
+    padding: 6px 16px 6px 6px;
+  }
+  .teacher-avatar {
+    width: 36px; height: 36px; border-radius: 50%; color: #fff; font-weight: bold;
+    font-size: 13px; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .teacher-name { font-weight: bold; color: #17324a; font-size: 14px; }
+
+  /* Interactive Elements adapted for eXe */
+  .grid-vocab { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
+  .box-vocab {
+    border: 1px solid #e0e0e0; padding: 15px; border-radius: 8px; background: #fafafa;
+    cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; gap: 4px;
+  }
+  .box-vocab:hover { border-color: var(--exe-green); background: #f0fdf4; transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.08); }
+  .box-vocab strong { font-size: 15px; color: var(--exe-header); }
+  .box-vocab .v-icon { font-size: 2rem; }
+  .box-vocab .v-es { font-size: 12.5px; color: #777; font-style: italic; }
+  .vocab-category { margin-bottom: 28px; }
+  .vocab-category:last-of-type { margin-bottom: 0; }
+  .vocab-heading { margin: 0 0 12px; color: var(--exe-header); border-bottom: 2px solid #eee; padding-bottom: 6px; }
+
+  .grammar-box { background: #fffae6; border-left: 5px solid #f1c40f; padding: 15px; margin: 10px 0; }
+
+  .audio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 15px; margin-top: 15px; }
+  .audio-card { border: 1px solid #ddd; border-radius: 8px; padding: 15px; text-align: center; cursor: pointer; transition: 0.2s; background: #fff; }
+  .audio-card:hover { border-color: var(--exe-green); background: #f0fdf4; transform: translateY(-3px); box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+  .icon-placeholder { font-size: 3.5rem; display: block; margin-bottom: 10px; }
+  .play-badge { display: inline-block; background: var(--exe-green); color: white; font-size: 11px; padding: 3px 8px; border-radius: 999px; margin-top: 8px; }
+
+  .sentence-practice { background: #f8f9fa; padding: 12px; border-radius: 5px; margin: 8px 0; border-left: 4px solid var(--exe-blue); font-size: 17px; cursor: pointer; transition: 0.2s; }
+  .sentence-practice:hover { background: #eaf2fa; }
+
+  /* Activities */
+  .dropzone, .blank {
+    display: inline-block; min-width: 120px; padding: 6px 10px;
+    border: 2px dashed #999; border-radius: 4px; background: #fdfdfd;
+    text-align: center; font-weight: bold; color: #555; margin: 0 5px;
+  }
+  .drag-words { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+  .word { background: var(--exe-blue); color: white; padding: 8px 15px; border-radius: 4px; cursor: grab; font-weight: bold; user-select: none; }
+
+  .tf-question { background: #f9f9f9; padding: 10px 15px; margin: 8px 0; border-radius: 5px; border: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .tf-question select { padding: 5px; font-weight: bold; border-radius: 4px; border: 1px solid #ccc; }
+
+  .correct { background: #d1fae5 !important; border-color: #10b981 !important; color: #065f46 !important; }
+  .incorrect { background: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b !important; }
+
+  .exe-btn { background: var(--exe-header); color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-size: 15px; margin-top: 15px; margin-right: 10px; }
+  .exe-btn:hover { background: #1a252f; }
+
+  .mcq label { display: block; background: #f4f6f7; padding: 10px; border-radius: 4px; margin: 8px 0; cursor: pointer; border: 1px solid #e0e0e0; }
+  .mcq label:hover { background: #eaeded; }
+
+  .feedback { margin-top: 15px; font-weight: bold; font-size: 16px; padding: 10px; display: none; border-radius: 4px; }
+
+  /* Video node */
+  .video-wrap {
+    position: relative; width: 100%; padding-bottom: 56.25%; height: 0;
+    border-radius: 6px; overflow: hidden; border: 1px solid #ddd; background: #000;
+  }
+  .video-wrap iframe { position: absolute; top:0; left:0; width: 100%; height: 100%; border: 0; }
+
+  /* Reading */
+  .reading-part { margin-bottom: 18px; }
+  .reading-part h4 { margin: 0 0 8px; color: var(--exe-header); }
+  .reading-illustration { text-align: center; margin-bottom: 10px; }
+  .intro-illustration { text-align: center; margin-bottom: 15px; }
+
+  /* Listen and Repeat */
+  .repeat-item {
+    background: #f8f9fa; border: 1px solid #eee; border-left: 4px solid var(--exe-green);
+    border-radius: 5px; padding: 14px 18px; margin-bottom: 14px;
+  }
+  .repeat-sentence { display: block; font-size: 16px; font-weight: bold; color: var(--exe-header); margin-bottom: 10px; }
+  .repeat-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+  .repeat-buttons .exe-btn { margin-top: 0; }
+
+  /* eXeLearning single-node navigation: show only the active section */
+  .node-section { display: none; }
+  .node-section.active-section { display: block; animation: fadeInNode 0.25s ease; }
+  @keyframes fadeInNode { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    #nav-sidebar { display: none; }
+    #main-content { margin-left: 0; width: 100%; }
+    .hero-inner { padding: 25px 20px; }
+    .hero-text h1 { font-size: 24px; }
+  }
+
+  /* ============ LOGIN SCREEN ============ */
+  #login-screen {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, #aee1f9 0%, #cdeffb 55%, #fdf3d0 100%);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+  .login-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+    overflow: hidden;
+  }
+  .login-brand {
+    background: var(--exe-header);
+    color: #fff;
+    padding: 26px 25px 20px;
+    text-align: center;
+  }
+  .login-brand h1 {
+    margin: 0 0 4px;
+    font-size: 24px;
+    letter-spacing: 0.5px;
+  }
+  .login-brand p { margin: 0; font-size: 13px; color: #bdc3c7; }
+  .login-tabs { display: flex; border-bottom: 1px solid var(--exe-border); }
+  .login-tab {
+    flex: 1;
+    text-align: center;
+    padding: 14px 10px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #7f8c8d;
+    background: #f5f5f5;
+    transition: background 0.2s, color 0.2s;
+    user-select: none;
+  }
+  .login-tab.active { background: #ffffff; color: var(--exe-header); border-bottom: 3px solid var(--exe-blue); }
+  .login-body { padding: 28px 25px 30px; }
+  .login-body label { display: block; font-size: 13px; font-weight: bold; color: var(--exe-text); margin-bottom: 6px; }
+  .login-body input, .login-body select {
+    width: 100%;
+    padding: 11px 12px;
+    margin-bottom: 16px;
+    border: 1px solid var(--exe-border);
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box;
+    font-family: inherit;
+  }
+  .login-body input:focus, .login-body select:focus { outline: none; border-color: var(--exe-blue); }
+  .login-submit {
+    width: 100%;
+    padding: 12px;
+    background: var(--exe-blue);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .login-submit:hover { background: #1c60c9; }
+  .login-pane { display: none; }
+  .login-pane.active { display: block; }
+  .login-error {
+    background: #fdecea;
+    color: #b83227;
+    border: 1px solid #f5c2be;
+    padding: 9px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    margin-bottom: 14px;
+    display: none;
+  }
+  .login-hint { font-size: 12px; color: #95a5a6; margin-top: -8px; margin-bottom: 16px; }
+
+  /* ============ APP HEADER EXTRAS ============ */
+  #header-bar { display: flex; align-items: center; justify-content: space-between; }
+  #header-bar .header-left { display: flex; align-items: center; }
+  #header-user-info { font-size: 13px; color: #ecf0f1; margin-right: 15px; }
+  #logout-btn {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.4);
+    padding: 7px 14px;
+    border-radius: 5px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  #logout-btn:hover { background: rgba(255,255,255,0.3); }
+
+  /* ============ ADMIN DASHBOARD ============ */
+  #admin-screen {
+    display: none;
+    min-height: 100vh;
+    background: var(--exe-bg);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  }
+  #admin-header {
+    background: var(--exe-header);
+    color: #fff;
+    padding: 18px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  }
+  #admin-header h1 { margin: 0; font-size: 20px; }
+  #admin-header span { font-size: 13px; color: #bdc3c7; }
+  #admin-body { padding: 30px; max-width: 1100px; margin: 0 auto; }
+  .admin-toolbar { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+  .admin-btn {
+    padding: 10px 16px;
+    border-radius: 6px;
+    border: none;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #fff;
+  }
+  .admin-btn.export { background: var(--exe-green); }
+  .admin-btn.export:hover { background: #1e8449; }
+  .admin-btn.clear { background: #c0392b; }
+  .admin-btn.clear:hover { background: #922b21; }
+  .admin-summary {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+  }
+  .summary-card {
+    background: #fff;
+    border: 1px solid var(--exe-border);
+    border-radius: 8px;
+    padding: 16px 22px;
+    min-width: 140px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .summary-card .num { font-size: 26px; font-weight: bold; color: var(--exe-header); }
+  .summary-card .lbl { font-size: 12px; color: #7f8c8d; }
+  #students-table-wrap {
+    background: #fff;
+    border: 1px solid var(--exe-border);
+    border-radius: 8px;
+    overflow-x: auto;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  #students-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  #students-table th {
+    background: var(--exe-idevice-header);
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 2px solid var(--exe-border);
+    color: var(--exe-header);
+    white-space: nowrap;
+  }
+  #students-table td { padding: 11px 14px; border-bottom: 1px solid #eee; white-space: nowrap; }
+  #students-table tr:last-child td { border-bottom: none; }
+  #students-table tr:hover td { background: #f9fbfd; }
+  .no-students { padding: 30px; text-align: center; color: #95a5a6; }
+  .score-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 12px;
+  }
+  .score-good { background: #e6f7ee; color: #1e8449; }
+  .score-mid { background: #fff6e0; color: #b8860b; }
+  .score-low { background: #fdecea; color: #b83227; }
+</style>
+</head>
+<body>
+
+<!-- ============ LOGIN SCREEN ============ -->
+<div id="login-screen">
+  <div class="login-card">
+    <div class="login-brand">
+      <h1>🇩🇴 English For Dominican</h1>
+      <p>Daily Routine — English 5th Grade, Nivel Primario</p>
+    </div>
+    <div class="login-tabs">
+      <div class="login-tab active" id="tab-student" onclick="switchLoginTab('student')">👦 Estudiante</div>
+      <div class="login-tab" id="tab-admin" onclick="switchLoginTab('admin')">🔑 Administrador</div>
+    </div>
+    <div class="login-body">
+
+      <!-- Student login -->
+      <div class="login-pane active" id="pane-student">
+        <div class="login-error" id="student-error">Por favor escribe tu nombre completo.</div>
+        <label for="student-name">Nombre completo</label>
+        <input type="text" id="student-name" placeholder="Ej: Juan Pérez" autocomplete="off">
+        <label for="student-grade">Curso / Sección (opcional)</label>
+        <input type="text" id="student-grade" placeholder="Ej: 5to A" autocomplete="off">
+        <button class="login-submit" onclick="studentLogin()">Entrar como Estudiante</button>
+      </div>
+
+      <!-- Admin login -->
+      <div class="login-pane" id="pane-admin">
+        <div class="login-error" id="admin-error">Contraseña incorrecta. Intenta de nuevo.</div>
+        <label for="admin-password">Contraseña de Administrador</label>
+        <input type="password" id="admin-password" placeholder="••••••••" autocomplete="off">
+        <div class="login-hint">Acceso exclusivo para la maestra / administración.</div>
+        <button class="login-submit" onclick="adminLogin()">Entrar como Administrador</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ============ ADMIN DASHBOARD ============ -->
+<div id="admin-screen">
+  <div id="admin-header">
+    <div>
+      <h1>🔑 Panel de Administrador — English For Dominican</h1>
+      <span>Resultados de los estudiantes en Daily Routine</span>
+    </div>
+    <button id="logout-btn" onclick="logout()">Cerrar sesión</button>
+  </div>
+  <div id="admin-body">
+    <div class="admin-toolbar">
+      <button class="admin-btn export" onclick="exportCSV()">⬇️ Exportar CSV</button>
+      <button class="admin-btn clear" onclick="clearAllData()">🗑️ Borrar todos los resultados</button>
+    </div>
+    <div class="admin-summary" id="admin-summary"></div>
+    <div id="students-table-wrap">
+      <table id="students-table">
+        <thead>
+          <tr>
+            <th>Estudiante</th>
+            <th>Curso</th>
+            <th>Arrastrar</th>
+            <th>Escribir</th>
+            <th>V/F</th>
+            <th>Emparejar</th>
+            <th>Video</th>
+            <th>Cuestionario</th>
+            <th>Total</th>
+            <th>Última actividad</th>
+          </tr>
+        </thead>
+        <tbody id="students-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ============ STUDENT APP ============ -->
+<div id="app-screen">
+
+<!-- Header -->
+<div id="header-bar">
+  <div class="header-left">Daily Routine <span>English 5th Grade - Nivel Primario</span></div>
+  <div>
+    <span id="header-user-info"></span>
+    <button id="logout-btn" onclick="logout()">Cerrar sesión</button>
+  </div>
+</div>
+
+<!-- Navigation Sidebar (Node Tree) -->
+<div id="nav-sidebar">
+  <ul>
+    <li><a href="#node-cover" class="active">🌅 Portada</a></li>
+    <li><a href="#node-intro">🎯 English Class</a></li>
+    <li><a href="#node-grammar">🧠 1. Grammar (Simple Present)</a></li>
+    <li><a href="#node-vocab">📚 2. Vocabulary</a></li>
+    <li><a href="#node-audio">🔊 3. Listening & Images</a></li>
+    <li><a href="#node-video">🎬 4. Video: Watch & Learn</a></li>
+    <li><a href="#node-act1">🧩 5. Actividad: Arrastrar</a></li>
+    <li><a href="#node-act2">✏️ 6. Actividad: Escribir</a></li>
+    <li><a href="#node-act3">✅ 7. Actividad: Verdadero o Falso</a></li>
+    <li><a href="#node-act4">🔀 8. Actividad: Emparejar</a></li>
+    <li><a href="#node-reading">📖 9. Lectura (Reading)</a></li>
+    <li><a href="#node-repeat">🗣️ 10. Listen and Repeat</a></li>
+    <li><a href="#node-quiz">❓ 11. Cuestionario</a></li>
+  </ul>
+</div>
+
+<!-- Main Content -->
+<div id="main-content">
+  <div class="content-wrapper">
+
+    <!-- Portada / Cover -->
+    <div class="iDevice cover-iDevice node-section active-section" id="node-cover">
+      <div class="hero">
+        <div class="hero-inner">
+          <div class="hero-text">
+            <h1>My Daily Routine ☀️🌙</h1>
+            <p><strong>English 5th Grade — Nivel Primario</strong></p>
+            <p>Un recorrido por un día completo: desde que suena el despertador hasta que nos vamos a dormir, aprendiendo vocabulario, gramática y practicando con juegos, audio y video.</p>
+            <div class="hero-badges">
+              <span class="hero-badge">🕗 Simple Present</span>
+              <span class="hero-badge">🎧 Listening</span>
+              <span class="hero-badge">🎬 Video</span>
+              <span class="hero-badge">🧩 Juegos interactivos</span>
+              <span class="hero-badge">📖 Reading</span>
+            </div>
+          </div>
+          <div class="hero-svg-wrap">
+            <svg width="300" height="260" viewBox="0 0 300 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración de un reloj con iconos de rutina diaria">
+              <defs>
+                <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fff3b0"/>
+                  <stop offset="100%" stop-color="#ffd166"/>
+                </radialGradient>
+                <linearGradient id="clockFace" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="100%" stop-color="#f0f4f8"/>
+                </linearGradient>
+              </defs>
+              <!-- sun -->
+              <circle cx="235" cy="45" r="34" fill="url(#sunGlow)"/>
+              <g stroke="#ffd166" stroke-width="4" stroke-linecap="round">
+                <line x1="235" y1="0" x2="235" y2="10"/>
+                <line x1="280" y1="45" x2="270" y2="45"/>
+                <line x1="266" y1="14" x2="260" y2="20"/>
+                <line x1="204" y1="14" x2="210" y2="20"/>
+              </g>
+              <!-- clouds -->
+              <ellipse cx="55" cy="35" rx="30" ry="14" fill="#ffffff" opacity="0.85"/>
+              <ellipse cx="80" cy="30" rx="22" ry="12" fill="#ffffff" opacity="0.85"/>
+              <!-- clock -->
+              <circle cx="150" cy="150" r="95" fill="url(#clockFace)" stroke="#2c3e50" stroke-width="5"/>
+              <circle cx="150" cy="150" r="6" fill="#2c3e50"/>
+              <!-- clock ticks -->
+              <g stroke="#2c3e50" stroke-width="3">
+                <line x1="150" y1="60" x2="150" y2="72"/>
+                <line x1="150" y1="228" x2="150" y2="240"/>
+                <line x1="60" y1="150" x2="72" y2="150"/>
+                <line x1="228" y1="150" x2="240" y2="150"/>
+              </g>
+              <!-- clock hands pointing to ~7:00 -->
+              <line x1="150" y1="150" x2="150" y2="95" stroke="#2f80ed" stroke-width="6" stroke-linecap="round"/>
+              <line x1="150" y1="150" x2="115" y2="150" stroke="#27ae60" stroke-width="6" stroke-linecap="round"/>
+              <!-- routine icons around clock -->
+              <text x="150" y="45" font-size="26" text-anchor="middle">⏰</text>
+              <text x="255" y="155" font-size="26" text-anchor="middle">🍎</text>
+              <text x="150" y="270" font-size="26" text-anchor="middle">🏫</text>
+              <text x="45" y="155" font-size="26" text-anchor="middle">🌙</text>
+              <text x="205" y="90" font-size="22" text-anchor="middle">🪥</text>
+              <text x="95" y="90" font-size="22" text-anchor="middle">🥞</text>
+              <text x="95" y="220" font-size="22" text-anchor="middle">📚</text>
+              <text x="205" y="220" font-size="22" text-anchor="middle">😴</text>
+            </svg>
+          </div>
+        </div>
+        <div class="hero-footer">
+          Recurso Educativo Digital (RED) — Diseñado con enfoque en Bloom's Digital Taxonomy y Multimedia Learning Theory.
+        </div>
+      </div>
+
+      <div class="teachers-card">
+        <h3 class="teachers-title">👩‍🏫 Docentes</h3>
+        <div class="teachers-grid">
+          <div class="teacher-chip">
+            <span class="teacher-avatar" style="background:#2f80ed;">FM</span>
+            <span class="teacher-name">Floiran Mejía</span>
+          </div>
+          <div class="teacher-chip">
+            <span class="teacher-avatar" style="background:#27ae60;">RP</span>
+            <span class="teacher-name">Reylina Peña</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Introducción -->
+    <div class="iDevice node-section" id="node-intro">
+      <div class="iDeviceTitle">🎯 English Class</div>
+      <div class="iDevice_inner">
+        <div class="intro-illustration">
+          <svg width="260" height="130" viewBox="0 0 260 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración de un libro abierto con letras del abecedario y un lápiz, representando la clase de inglés">
+            <defs>
+              <linearGradient id="bookCover" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#2f80ed"/>
+                <stop offset="100%" stop-color="#1a5fc4"/>
+              </linearGradient>
+            </defs>
+            <!-- open book -->
+            <path d="M20,95 Q75,75 128,95 L128,35 Q75,18 20,35 Z" fill="#ffffff" stroke="#2c3e50" stroke-width="3"/>
+            <path d="M236,95 Q181,75 128,95 L128,35 Q181,18 236,35 Z" fill="#ffffff" stroke="#2c3e50" stroke-width="3"/>
+            <line x1="128" y1="35" x2="128" y2="95" stroke="#d4d4d4" stroke-width="2"/>
+            <line x1="35" y1="50" x2="110" y2="42" stroke="#cfd8e3" stroke-width="2"/>
+            <line x1="35" y1="62" x2="110" y2="54" stroke="#cfd8e3" stroke-width="2"/>
+            <line x1="35" y1="74" x2="110" y2="66" stroke="#cfd8e3" stroke-width="2"/>
+            <line x1="146" y1="42" x2="221" y2="50" stroke="#cfd8e3" stroke-width="2"/>
+            <line x1="146" y1="54" x2="221" y2="62" stroke="#cfd8e3" stroke-width="2"/>
+            <line x1="146" y1="66" x2="221" y2="74" stroke="#cfd8e3" stroke-width="2"/>
+            <!-- floating letters -->
+            <g font-family="Helvetica, Arial, sans-serif" font-weight="bold" fill="#17324a">
+              <text x="45" y="25" font-size="20">A</text>
+              <text x="95" y="15" font-size="18" fill="#2f80ed">B</text>
+              <text x="150" y="15" font-size="18" fill="#27ae60">C</text>
+              <text x="205" y="25" font-size="20">D</text>
+            </g>
+            <!-- pencil -->
+            <g transform="translate(115,100) rotate(-25)">
+              <rect x="0" y="0" width="55" height="10" rx="2" fill="#ffd166" stroke="#2c3e50" stroke-width="1.5"/>
+              <polygon points="55,0 68,5 55,10" fill="#e5b04b" stroke="#2c3e50" stroke-width="1.5"/>
+              <rect x="-8" y="0" width="8" height="10" fill="#ff6b6b"/>
+            </g>
+          </svg>
+        </div>
+        <p><strong>Today we are going to learn about daily routines!</strong></p>
+        <p>We will learn new words and use the <strong>Simple Present</strong> to talk about what we do every day.</p>
+        <div style="background: #eaf2fa; padding: 15px; border-left: 4px solid var(--exe-blue); margin: 15px 0;">
+          <strong>Learning goal:</strong> I can understand and talk about my daily routine in English.
+        </div>
+        <p style="font-size: 0.9em; color: #666;"><strong>Teachers:</strong> Floiran Dulce Mejía Peralta and Reylina Peña</p>
+      </div>
+    </div>
+
+    <!-- Gramática -->
+    <div class="iDevice node-section" id="node-grammar">
+      <div class="iDeviceTitle">🧠 1. Grammar: Simple Present</div>
+      <div class="iDevice_inner">
+        <p>¡Antes de conocer las palabras nuevas, veamos cómo construir las oraciones!</p>
+        <div class="grammar-box">
+          <p>We use the <strong>Simple Present</strong> to talk about habits and routines.</p>
+          <p><strong>Structure:</strong> Subject + verb + complement</p>
+          <ul>
+            <li><strong>I</strong> wake up at 7:00 a.m.</li>
+            <li><strong>You</strong> eat breakfast at 8:00 a.m.</li>
+            <li><strong>We</strong> go to school by bus.</li>
+            <li><strong>They</strong> do homework after school.</li>
+          </ul>
+          <hr style="border: 0; border-top: 1px solid #e0ce84; margin: 15px 0;">
+          <p>⚠️ <strong>The Magic "S" Rule:</strong> With <em>he / she / it</em>, you must add <strong>-s / -es</strong> to the verb.</p>
+          <ul>
+            <li>She <strong>brushes</strong> her teeth every morning.</li>
+            <li>He <strong>goes</strong> to school.</li>
+            <li>Anna <strong>plays</strong> with her friends.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vocabulario (Ampliado) -->
+    <div class="iDevice node-section" id="node-vocab">
+      <div class="iDeviceTitle">📚 2. Vocabulary Bank</div>
+      <div class="iDevice_inner">
+        <p>Ahora que sabemos la regla, ¡vamos a aprender muchas más palabras y rutinas! Haz clic en cada palabra para escuchar su pronunciación.</p>
+
+        <div class="vocab-category">
+          <h4 class="vocab-heading">☀️ Morning (Mañana)</h4>
+          <div class="grid-vocab">
+            <div class="box-vocab" onclick="speak('Wake up')"><span class="v-icon">🥱</span><strong>wake up</strong><span class="v-es">despertarse</span></div>
+            <div class="box-vocab" onclick="speak('Get out of bed')"><span class="v-icon">🛏️</span><strong>get out of bed</strong><span class="v-es">levantarse de la cama</span></div>
+            <div class="box-vocab" onclick="speak('Make the bed')"><span class="v-icon">🧺</span><strong>make the bed</strong><span class="v-es">tender la cama</span></div>
+            <div class="box-vocab" onclick="speak('Take a shower')"><span class="v-icon">🚿</span><strong>take a shower</strong><span class="v-es">ducharse</span></div>
+            <div class="box-vocab" onclick="speak('Get dressed')"><span class="v-icon">👕</span><strong>get dressed</strong><span class="v-es">vestirse</span></div>
+            <div class="box-vocab" onclick="speak('Comb my hair')"><span class="v-icon">💇</span><strong>comb my hair</strong><span class="v-es">peinarse</span></div>
+            <div class="box-vocab" onclick="speak('Brush my teeth')"><span class="v-icon">🪥</span><strong>brush my teeth</strong><span class="v-es">cepillarse los dientes</span></div>
+            <div class="box-vocab" onclick="speak('Eat breakfast')"><span class="v-icon">🥞</span><strong>eat breakfast</strong><span class="v-es">desayunar</span></div>
+            <div class="box-vocab" onclick="speak('Pack my backpack')"><span class="v-icon">🎒</span><strong>pack my backpack</strong><span class="v-es">alistar la mochila</span></div>
+          </div>
+        </div>
+
+        <div class="vocab-category">
+          <h4 class="vocab-heading">🏫 Afternoon (Tarde)</h4>
+          <div class="grid-vocab">
+            <div class="box-vocab" onclick="speak('Go to school')"><span class="v-icon">🚌</span><strong>go to school</strong><span class="v-es">ir a la escuela</span></div>
+            <div class="box-vocab" onclick="speak('Study')"><span class="v-icon">📖</span><strong>study</strong><span class="v-es">estudiar</span></div>
+            <div class="box-vocab" onclick="speak('Have lunch')"><span class="v-icon">🥪</span><strong>have lunch</strong><span class="v-es">almorzar</span></div>
+            <div class="box-vocab" onclick="speak('Have a snack')"><span class="v-icon">🍪</span><strong>have a snack</strong><span class="v-es">merendar</span></div>
+            <div class="box-vocab" onclick="speak('Do homework')"><span class="v-icon">📝</span><strong>do homework</strong><span class="v-es">hacer la tarea</span></div>
+            <div class="box-vocab" onclick="speak('Play with friends')"><span class="v-icon">⚽</span><strong>play with friends</strong><span class="v-es">jugar con amigos</span></div>
+            <div class="box-vocab" onclick="speak('Ride a bike')"><span class="v-icon">🚲</span><strong>ride a bike</strong><span class="v-es">andar en bicicleta</span></div>
+            <div class="box-vocab" onclick="speak('Practice sports')"><span class="v-icon">🏀</span><strong>practice sports</strong><span class="v-es">practicar deportes</span></div>
+          </div>
+        </div>
+
+        <div class="vocab-category">
+          <h4 class="vocab-heading">🌙 Night (Noche)</h4>
+          <div class="grid-vocab">
+            <div class="box-vocab" onclick="speak('Eat dinner')"><span class="v-icon">🍽️</span><strong>eat dinner</strong><span class="v-es">cenar</span></div>
+            <div class="box-vocab" onclick="speak('Take a bath')"><span class="v-icon">🛁</span><strong>take a bath</strong><span class="v-es">bañarse</span></div>
+            <div class="box-vocab" onclick="speak('Watch TV')"><span class="v-icon">📺</span><strong>watch TV</strong><span class="v-es">ver televisión</span></div>
+            <div class="box-vocab" onclick="speak('Read a book')"><span class="v-icon">📚</span><strong>read a book</strong><span class="v-es">leer un libro</span></div>
+            <div class="box-vocab" onclick="speak('Brush my teeth again')"><span class="v-icon">🪥</span><strong>brush my teeth again</strong><span class="v-es">cepillarse otra vez</span></div>
+            <div class="box-vocab" onclick="speak('Set the alarm clock')"><span class="v-icon">⏰</span><strong>set the alarm clock</strong><span class="v-es">poner la alarma</span></div>
+            <div class="box-vocab" onclick="speak('Go to bed')"><span class="v-icon">🛌</span><strong>go to bed</strong><span class="v-es">ir a la cama</span></div>
+            <div class="box-vocab" onclick="speak('Go to sleep')"><span class="v-icon">😴</span><strong>go to sleep</strong><span class="v-es">dormirse</span></div>
+          </div>
+        </div>
+
+        <div class="vocab-category">
+          <h4 class="vocab-heading">🎉 Free Time (Tiempo Libre)</h4>
+          <div class="grid-vocab">
+            <div class="box-vocab" onclick="speak('Watch a movie')"><span class="v-icon">🎬</span><strong>watch a movie</strong><span class="v-es">ver una película</span></div>
+            <div class="box-vocab" onclick="speak('Play video games')"><span class="v-icon">🎮</span><strong>play video games</strong><span class="v-es">jugar videojuegos</span></div>
+            <div class="box-vocab" onclick="speak('Draw')"><span class="v-icon">🎨</span><strong>draw</strong><span class="v-es">dibujar</span></div>
+            <div class="box-vocab" onclick="speak('Listen to music')"><span class="v-icon">🎧</span><strong>listen to music</strong><span class="v-es">escuchar música</span></div>
+            <div class="box-vocab" onclick="speak('Dance')"><span class="v-icon">💃</span><strong>dance</strong><span class="v-es">bailar</span></div>
+            <div class="box-vocab" onclick="speak('Sing')"><span class="v-icon">🎤</span><strong>sing</strong><span class="v-es">cantar</span></div>
+            <div class="box-vocab" onclick="speak('Play soccer')"><span class="v-icon">⚽</span><strong>play soccer</strong><span class="v-es">jugar fútbol</span></div>
+            <div class="box-vocab" onclick="speak('Swim')"><span class="v-icon">🏊</span><strong>swim</strong><span class="v-es">nadar</span></div>
+            <div class="box-vocab" onclick="speak('Read comics')"><span class="v-icon">📗</span><strong>read comics</strong><span class="v-es">leer historietas</span></div>
+            <div class="box-vocab" onclick="speak('Play with toys')"><span class="v-icon">🧸</span><strong>play with toys</strong><span class="v-es">jugar con juguetes</span></div>
+          </div>
+        </div>
+
+        <div style="background:#eaf2fa; border-left:4px solid var(--exe-blue); padding:12px 15px; margin-top:20px; font-size:14px;">
+          💡 <strong>Tip:</strong> ¡35 palabras nuevas! Practica 5 cada día y en una semana las sabrás todas.
+        </div>
+      </div>
+    </div>
+
+    <!-- Práctica de Audio -->
+    <div class="iDevice node-section" id="node-audio">
+      <div class="iDeviceTitle">🔊 3. Listening & Images Practice</div>
+      <div class="iDevice_inner">
+        <p>Haz clic en cada tarjeta para escuchar y practicar la pronunciación correcta. ¡Ahora con las 25 palabras del Vocabulary Bank!</p>
+
+        <h4>☀️ Morning</h4>
+        <div class="audio-grid">
+          <div class="audio-card" onclick="speak('Wake up')"><span class="icon-placeholder">🥱</span><strong>Wake up</strong><br><span class="play-badge">▶ Listen</span></div>
+          <div class="audio-card" onclick="speak('Get out of bed')"><span class="icon-placeholder">🛏️</span><strong>Get out of bed</strong><br><span class="play-badge">▶ Listen</span></div>
+          <div class="audio-card" onclick="speak('Make the bed')"><span class="icon-placeholder">🧺</span><strong>Make the bed</strong><br><span class="play-badge">▶ Listen</span></div>
+          <div class="audio-card" onclick="speak('Take a shower')"><span class="icon-placeholder">🚿</span><strong>Take a shower</strong><br><span class="play-badge">▶ Listen</span></div>
+          <div class="audio-card" onclick="speak('Get dressed')"><span class="icon-placeholder">👕</span><strong>Get dressed</strong><br><span class="play-badge">▶ Listen</span></div>
+          <div class="audio-card" onclick="speak('Comb my hair')"><span class="icon-placeholder">💇</span><strong>Comb my hair</strong><br><span class="play-badge">▶ Listen</span></div>
+          <div class="audio-card" onclick="speak('Brush my teeth')"><span class="icon-placeholder">🪥</span><strong>Brush my teeth</strong><br><span class="play-badge">▶ Listen</span></div>
+          <div class="audio-card" onclick="speak('Eat breakfast')"><span class="icon-placeholder">🥞</span><strong>Eat breakfast</strong><br><span class="play-badge">▶ Listen</span></div>
+          <div class="audio-card" onclick="speak('Pack my backpack')"><span class="icon-placeholder">🎒</span><strong>Pack my backpack</strong><br><span class="play-badge">▶ Listen</span></div>
+        </div>
+
+        <h4 style="margin-top:25px;">🏫 Afternoon</h4>
+        <div class="audio-grid">
+          <div class="audio-card" onclick="speak('Go to school')"><span class="icon-placeholder">🚌</span><strong>Go to school</strong><br><span class="play-badge">▶ Listen</span></div>
+          <div class="audio-card" onclick="speak('Study')"><span class="icon-placeholder">📖</span><strong>Study</strong><br><span class="play-badge">▶ Listen</span></div>
+          <div class="audio-card" onclick="speak('Have lunch')"><span class="icon-placeholder">🥪</span><strong>Have lunch</strong><br><span class="play-badge">▶ Listen</span></div>
+          <div class="audio-card" onclick="speak('Have a snack')"><span class="icon-placeholder">🍪</span><strong>Have a snack</strong><br><span class="play-badge">▶ Listen</span></div>
+          <div class="audio-card" onclick="speak('Do homework')"><span class="icon-placeholder">📝</span><strong>Do homework</strong><br><span class="play-badge">▶ Listen</span></div>
+          <div class="audio-card" onclick="speak('Play with friends')"><span class="icon-placeholder">⚽</span><strong>Play with friends</strong><br><span class="play-badge">▶ Listen</span></div>
+          <div class="audio-card" onclick="speak('Ride a bike')"><span class="icon-placeholder">🚲</span><strong>Ride a bike</strong><br><span class="play-badge">▶ Listen</span></div>
+          <div class="audio-card" onclick="speak('Practice sports')"><span class="icon-placeholder">🏀</span><strong>Practice sports</strong><br><span class="play-badge">▶ Listen</span></div>
+        </div>
+
+        <h4 style="margin-top:25px;">🌙 Night</h4>
+        <div class="audio-grid">
+          <div class="audio-card" onclick="speak('Eat dinner')"><span class="icon-placeholder">🍽️</span><strong>Eat dinner</strong><br><span class="play-badge">▶ Listen</span></div>
+          <div class="audio-card" onclick="speak('Take a bath')"><span class="icon-placeholder">🛁</span><strong>Take a bath</strong><br><span class="play-badge">▶ Listen</span></div>
+          <div class="audio-card" onclick="speak('Watch TV')"><span class="icon-placeholder">📺</span><strong>Watch TV</strong><br><span class="play-badge">▶ Listen</span></div>
+          <div class="audio-card" onclick="speak('Read a book')"><span class="icon-placeholder">📚</span><strong>Read a book</strong><br><span class="play-badge">▶ Listen</span></div>
+          <div class="audio-card" onclick="speak('Set the alarm clock')"><span class="icon-placeholder">⏰</span><strong>Set the alarm clock</strong><br><span class="play-badge">▶ Listen</span></div>
+          <div class="audio-card" onclick="speak('Go to bed')"><span class="icon-placeholder">🛌</span><strong>Go to bed</strong><br><span class="play-badge">▶ Listen</span></div>
+          <div class="audio-card" onclick="speak('Go to sleep')"><span class="icon-placeholder">😴</span><strong>Go to sleep</strong><br><span class="play-badge">▶ Listen</span></div>
+        </div>
+
+        <h4 style="margin-top: 30px;">🔊 Practice Full Sentences (Click to listen)</h4>
+        <div class="sentence-practice" onclick="speak('I wake up at seven o clock in the morning.')">▶ I wake up at seven o'clock in the morning.</div>
+        <div class="sentence-practice" onclick="speak('She brushes her teeth after breakfast.')">▶ She brushes her teeth after breakfast.</div>
+        <div class="sentence-practice" onclick="speak('We play with friends in the afternoon.')">▶ We play with friends in the afternoon.</div>
+        <div class="sentence-practice" onclick="speak('He goes to sleep at nine o clock.')">▶ He goes to sleep at nine o'clock.</div>
+      </div>
+    </div>
+
+    <!-- Video -->
+    <div class="iDevice node-section" id="node-video">
+      <div class="iDeviceTitle">🎬 4. Video: Watch & Learn</div>
+      <div class="iDevice_inner">
+        <p><strong>Instrucciones:</strong> Mira el video sobre las rutinas diarias en inglés y luego responde las preguntas de comprensión.</p>
+        <div class="video-wrap">
+          <iframe src="https://www.youtube.com/embed/qD1pnquN_DM" title="Kids vocabulary - My Day - Daily Routine" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <p style="font-size: 13px; color: #777; margin-top: 8px;">Video: "Kids vocabulary - My Day - Daily Routine" (English Singsing).</p>
+
+        <h4 style="margin-top: 25px;">📋 Preguntas sobre el video</h4>
+        <div class="mcq">
+          <p><strong>1. What is the video mainly about?</strong></p>
+          <label><input type="radio" name="v1" value="a"> a) Colors and shapes</label>
+          <label><input type="radio" name="v1" value="b"> b) Daily routine actions and vocabulary</label>
+          <label><input type="radio" name="v1" value="c"> c) Animals in the jungle</label>
+
+          <p><strong>2. According to what we learned, which part of the day comes first in a daily routine?</strong></p>
+          <label><input type="radio" name="v2" value="a"> a) Night</label>
+          <label><input type="radio" name="v2" value="b"> b) Afternoon</label>
+          <label><input type="radio" name="v2" value="c"> c) Morning</label>
+
+          <p><strong>3. Name one action from the video that we also practiced in the Listening activity above.</strong></p>
+          <label><input type="radio" name="v3" value="a"> a) Wake up</label>
+          <label><input type="radio" name="v3" value="b"> b) Fly a kite</label>
+          <label><input type="radio" name="v3" value="c"> c) Ride a horse</label>
+        </div>
+        <button class="exe-btn" onclick="checkVideo()">Comprobar</button>
+        <button class="exe-btn" style="background:#7f8c8d" onclick="resetVideo()">Reiniciar</button>
+        <div class="feedback" id="videoResult" style="background:#e8f4f8; border:1px solid #bce8f1; color:#31708f;"></div>
+      </div>
+    </div>
+
+    <!-- Actividad 1 -->
+    <div class="iDevice node-section" id="node-act1">
+      <div class="iDeviceTitle">🧩 5. Activity 1: Drag and Drop</div>
+      <div class="iDevice_inner">
+        <p><strong>Instrucciones:</strong> Arrastra el verbo correcto (recuerda la regla de la "S" para Anna).</p>
+        <div class="drag-words">
+          <div class="word" draggable="true" data-word="eats">eats</div>
+          <div class="word" draggable="true" data-word="goes">goes</div>
+          <div class="word" draggable="true" data-word="brushes">brushes</div>
+          <div class="word" draggable="true" data-word="gets">gets</div>
+          <div class="word" draggable="true" data-word="does">does</div>
+        </div>
+        <p>1. Anna <span class="dropzone" data-answer="gets">______</span> up at 6:30 a.m.</p>
+        <p>2. She <span class="dropzone" data-answer="brushes">______</span> her teeth after breakfast.</p>
+        <p>3. She <span class="dropzone" data-answer="goes">______</span> to school at 7:30.</p>
+        <p>4. She <span class="dropzone" data-answer="does">______</span> her homework in the afternoon.</p>
+        <p>5. She <span class="dropzone" data-answer="eats">______</span> dinner with her family at night.</p>
+        <button class="exe-btn" onclick="checkDrag()">Comprobar</button>
+        <button class="exe-btn" style="background:#7f8c8d" onclick="resetDrag()">Reiniciar</button>
+        <div class="feedback" id="dragResult" style="background:#e8f4f8; border:1px solid #bce8f1; color:#31708f;"></div>
+      </div>
+    </div>
+
+    <!-- Actividad 2 -->
+    <div class="iDevice node-section" id="node-act2">
+      <div class="iDeviceTitle">✏️ 6. Activity 2: Fill in the blanks</div>
+      <div class="iDevice_inner">
+        <p><strong>Instrucciones:</strong> Escribe la forma correcta del verbo en Simple Present.</p>
+        <p>1. I <input class="blank" id="b1" placeholder="verb"> up at seven o'clock.</p>
+        <p>2. She <input class="blank" id="b2" placeholder="verb"> her teeth every morning.</p>
+        <p>3. He <input class="blank" id="b3" placeholder="verb"> to school by bus.</p>
+        <p>4. We <input class="blank" id="b4" placeholder="verb"> breakfast together.</p>
+        <p>5. They <input class="blank" id="b5" placeholder="verb"> homework after school.</p>
+        <button class="exe-btn" onclick="checkFill()">Comprobar</button>
+        <button class="exe-btn" style="background:#7f8c8d" onclick="resetFill()">Reiniciar</button>
+        <div class="feedback" id="fillResult" style="background:#e8f4f8; border:1px solid #bce8f1; color:#31708f;"></div>
+      </div>
+    </div>
+
+    <!-- Actividad 3 -->
+    <div class="iDevice node-section" id="node-act3">
+      <div class="iDeviceTitle">✅ 7. Activity 3: True or False?</div>
+      <div class="iDevice_inner">
+        <p><strong>Instrucciones:</strong> Lee las oraciones sobre la rutina y selecciona True (Verdadero) o False (Falso).</p>
+
+        <div class="tf-question">
+          <span>1. You eat breakfast at night. 🌙</span>
+          <select id="tf1"><option value="">-- Select --</option><option value="f">False</option><option value="t">True</option></select>
+        </div>
+        <div class="tf-question">
+          <span>2. You go to school in the morning. ☀️</span>
+          <select id="tf2"><option value="">-- Select --</option><option value="f">False</option><option value="t">True</option></select>
+        </div>
+        <div class="tf-question">
+          <span>3. You brush your teeth only once a week. ❌</span>
+          <select id="tf3"><option value="">-- Select --</option><option value="f">False</option><option value="t">True</option></select>
+        </div>
+        <div class="tf-question">
+          <span>4. You do homework after school. 📝</span>
+          <select id="tf4"><option value="">-- Select --</option><option value="f">False</option><option value="t">True</option></select>
+        </div>
+
+        <button class="exe-btn" onclick="checkTF()">Comprobar</button>
+        <button class="exe-btn" style="background:#7f8c8d" onclick="resetTF()">Reiniciar</button>
+        <div class="feedback" id="tfResult" style="background:#e8f4f8; border:1px solid #bce8f1; color:#31708f;"></div>
+      </div>
+    </div>
+
+    <!-- Actividad 4 (NUEVA) -->
+    <div class="iDevice node-section" id="node-act4">
+      <div class="iDeviceTitle">🔀 8. Activity 4: Match the Time of Day</div>
+      <div class="iDevice_inner">
+        <p><strong>Instrucciones:</strong> Selecciona el momento del día (Morning, Afternoon o Night) en el que normalmente hacemos cada actividad.</p>
+
+        <div class="tf-question">
+          <span>1. Wake up 🥱</span>
+          <select id="m1">
+            <option value="">-- Select --</option>
+            <option value="morning">Morning</option>
+            <option value="afternoon">Afternoon</option>
+            <option value="night">Night</option>
+          </select>
+        </div>
+        <div class="tf-question">
+          <span>2. Have lunch 🥪</span>
+          <select id="m2">
+            <option value="">-- Select --</option>
+            <option value="morning">Morning</option>
+            <option value="afternoon">Afternoon</option>
+            <option value="night">Night</option>
+          </select>
+        </div>
+        <div class="tf-question">
+          <span>3. Do homework 📝</span>
+          <select id="m3">
+            <option value="">-- Select --</option>
+            <option value="morning">Morning</option>
+            <option value="afternoon">Afternoon</option>
+            <option value="night">Night</option>
+          </select>
+        </div>
+        <div class="tf-question">
+          <span>4. Watch TV 📺</span>
+          <select id="m4">
+            <option value="">-- Select --</option>
+            <option value="morning">Morning</option>
+            <option value="afternoon">Afternoon</option>
+            <option value="night">Night</option>
+          </select>
+        </div>
+        <div class="tf-question">
+          <span>5. Take a shower 🚿</span>
+          <select id="m5">
+            <option value="">-- Select --</option>
+            <option value="morning">Morning</option>
+            <option value="afternoon">Afternoon</option>
+            <option value="night">Night</option>
+          </select>
+        </div>
+        <div class="tf-question">
+          <span>6. Go to sleep 😴</span>
+          <select id="m6">
+            <option value="">-- Select --</option>
+            <option value="morning">Morning</option>
+            <option value="afternoon">Afternoon</option>
+            <option value="night">Night</option>
+          </select>
+        </div>
+
+        <button class="exe-btn" onclick="checkMatch()">Comprobar</button>
+        <button class="exe-btn" style="background:#7f8c8d" onclick="resetMatch()">Reiniciar</button>
+        <div class="feedback" id="matchResult" style="background:#e8f4f8; border:1px solid #bce8f1; color:#31708f;"></div>
+      </div>
+    </div>
+
+    <!-- Lectura (Ampliada) -->
+    <div class="iDevice node-section" id="node-reading">
+      <div class="iDeviceTitle">📖 9. Reading Activity: A Day in Lucas's Life</div>
+      <div class="iDevice_inner">
+        <div style="background: #fdfbf7; border: 1px solid #e0dcd3; padding: 20px; border-radius: 5px;">
+
+          <div class="reading-illustration">
+            <svg width="260" height="90" viewBox="0 0 260 90" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sol, escuela y luna representando mañana, tarde y noche">
+              <circle cx="35" cy="40" r="22" fill="#ffd166"/>
+              <text x="35" y="48" font-size="20" text-anchor="middle">☀️</text>
+              <rect x="105" y="20" width="50" height="40" fill="#f0f0f0" stroke="#2c3e50" stroke-width="2"/>
+              <polygon points="100,20 130,4 160,20" fill="#2f80ed"/>
+              <text x="130" y="46" font-size="18" text-anchor="middle">🏫</text>
+              <circle cx="225" cy="40" r="20" fill="#2c3e50"/>
+              <text x="225" y="48" font-size="18" text-anchor="middle">🌙</text>
+            </svg>
+          </div>
+
+          <div class="reading-part">
+            <h4>🌅 Morning</h4>
+            <p id="readingText1">My name is Lucas and I am ten years old. I live in Santo Domingo with my mom, my dad, and my little sister. Every day, I wake up at 6:00 in the morning when my alarm clock rings. First, I take a shower and I brush my teeth. Then, I get dressed and I comb my hair. After that, I eat a big breakfast with my family: eggs, bread, and a glass of juice. My mom always says, "Don't forget your backpack!" before I leave for school.</p>
+            <button class="exe-btn" onclick="speak(document.getElementById('readingText1').innerText)" style="background: var(--exe-green);">▶ Listen: Morning</button>
+            <button class="exe-btn" style="background:#7f8c8d" onclick="stopSpeak()">⏹ Stop</button>
+          </div>
+
+          <div class="reading-part">
+            <h4>☀️ Afternoon</h4>
+            <p id="readingText2">I go to school at 7:30 by bus. My school starts at 8:00 and finishes at 2:00 in the afternoon. In class, I study English, Math, and Science. My favorite subject is English because I like to sing songs and play games with my classmates. At lunchtime, I have lunch in the cafeteria with my friends. After school, I go home, I have a snack, and I do my homework at the kitchen table. When I finish my homework, I play with my friends in the park near my house. We usually play soccer or ride our bikes.</p>
+            <button class="exe-btn" onclick="speak(document.getElementById('readingText2').innerText)" style="background: var(--exe-green);">▶ Listen: Afternoon</button>
+            <button class="exe-btn" style="background:#7f8c8d" onclick="stopSpeak()">⏹ Stop</button>
+          </div>
+
+          <div class="reading-part">
+            <h4>🌙 Night</h4>
+            <p id="readingText3">In the evening, my family and I eat dinner together at 7:00. We talk about our day and my sister tells funny stories. After dinner, I watch a little TV or I read a book in my room. Sometimes I help my dad wash the dishes. Before I go to bed, I brush my teeth again and I get my school bag ready for the next day. I go to sleep at 9:00 because I know that sleeping well helps me learn better at school!</p>
+            <button class="exe-btn" onclick="speak(document.getElementById('readingText3').innerText)" style="background: var(--exe-green);">▶ Listen: Night</button>
+            <button class="exe-btn" style="background:#7f8c8d" onclick="stopSpeak()">⏹ Stop</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Listen and Repeat (NUEVA) -->
+    <div class="iDevice node-section" id="node-repeat">
+      <div class="iDeviceTitle">🗣️ 10. Listen and Repeat</div>
+      <div class="iDevice_inner">
+        <p><strong>Instrucciones:</strong> Haz clic en "▶ Listen & Repeat". Escucharás la oración y luego escucharás la palabra <strong>"Repeat"</strong>. ¡Es tu turno de repetir la oración en voz alta! Puedes hacer clic en "🔁 Play Again" para escucharla otra vez.</p>
+
+        <div class="repeat-item">
+          <span class="repeat-sentence">1. I wake up at seven o'clock every morning.</span>
+          <div class="repeat-buttons">
+            <button class="exe-btn" style="background: var(--exe-green);" onclick="listenAndRepeat(&quot;I wake up at seven o'clock every morning.&quot;)">▶ Listen &amp; Repeat</button>
+            <button class="exe-btn" style="background:#7f8c8d" onclick="listenAndRepeat(&quot;I wake up at seven o'clock every morning.&quot;)">🔁 Play Again</button>
+          </div>
+        </div>
+
+        <div class="repeat-item">
+          <span class="repeat-sentence">2. She brushes her teeth after breakfast.</span>
+          <div class="repeat-buttons">
+            <button class="exe-btn" style="background: var(--exe-green);" onclick="listenAndRepeat('She brushes her teeth after breakfast.')">▶ Listen &amp; Repeat</button>
+            <button class="exe-btn" style="background:#7f8c8d" onclick="listenAndRepeat('She brushes her teeth after breakfast.')">🔁 Play Again</button>
+          </div>
+        </div>
+
+        <div class="repeat-item">
+          <span class="repeat-sentence">3. We go to school by bus.</span>
+          <div class="repeat-buttons">
+            <button class="exe-btn" style="background: var(--exe-green);" onclick="listenAndRepeat('We go to school by bus.')">▶ Listen &amp; Repeat</button>
+            <button class="exe-btn" style="background:#7f8c8d" onclick="listenAndRepeat('We go to school by bus.')">🔁 Play Again</button>
+          </div>
+        </div>
+
+        <div class="repeat-item">
+          <span class="repeat-sentence">4. He does his homework in the afternoon.</span>
+          <div class="repeat-buttons">
+            <button class="exe-btn" style="background: var(--exe-green);" onclick="listenAndRepeat('He does his homework in the afternoon.')">▶ Listen &amp; Repeat</button>
+            <button class="exe-btn" style="background:#7f8c8d" onclick="listenAndRepeat('He does his homework in the afternoon.')">🔁 Play Again</button>
+          </div>
+        </div>
+
+        <div class="repeat-item">
+          <span class="repeat-sentence">5. They play soccer in their free time.</span>
+          <div class="repeat-buttons">
+            <button class="exe-btn" style="background: var(--exe-green);" onclick="listenAndRepeat('They play soccer in their free time.')">▶ Listen &amp; Repeat</button>
+            <button class="exe-btn" style="background:#7f8c8d" onclick="listenAndRepeat('They play soccer in their free time.')">🔁 Play Again</button>
+          </div>
+        </div>
+
+        <div class="repeat-item">
+          <span class="repeat-sentence">6. We eat dinner together at night.</span>
+          <div class="repeat-buttons">
+            <button class="exe-btn" style="background: var(--exe-green);" onclick="listenAndRepeat('We eat dinner together at night.')">▶ Listen &amp; Repeat</button>
+            <button class="exe-btn" style="background:#7f8c8d" onclick="listenAndRepeat('We eat dinner together at night.')">🔁 Play Again</button>
+          </div>
+        </div>
+
+        <div class="repeat-item">
+          <span class="repeat-sentence">7. I go to sleep at nine o'clock.</span>
+          <div class="repeat-buttons">
+            <button class="exe-btn" style="background: var(--exe-green);" onclick="listenAndRepeat(&quot;I go to sleep at nine o'clock.&quot;)">▶ Listen &amp; Repeat</button>
+            <button class="exe-btn" style="background:#7f8c8d" onclick="listenAndRepeat(&quot;I go to sleep at nine o'clock.&quot;)">🔁 Play Again</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cuestionario -->
+    <div class="iDevice node-section" id="node-quiz">
+      <div class="iDeviceTitle">❓ 11. Cuestionario</div>
+      <div class="iDevice_inner">
+        <div class="mcq">
+          <p><strong>1. What time does Lucas wake up?</strong></p>
+          <label><input type="radio" name="q1" value="a"> a) At 7:30</label>
+          <label><input type="radio" name="q1" value="b"> b) At 6:00</label>
+          <label><input type="radio" name="q1" value="c"> c) At 9:00</label>
+
+          <p><strong>2. What does Lucas do after school, before playing with friends?</strong></p>
+          <label><input type="radio" name="q2" value="a"> a) He goes to sleep</label>
+          <label><input type="radio" name="q2" value="b"> b) He has a snack and does homework</label>
+          <label><input type="radio" name="q2" value="c"> c) He goes to the movies</label>
+
+          <p><strong>3. What does Lucas's family do at 7:00 in the evening?</strong></p>
+          <label><input type="radio" name="q3" value="a"> a) They eat dinner together</label>
+          <label><input type="radio" name="q3" value="b"> b) They go to school</label>
+          <label><input type="radio" name="q3" value="c"> c) They go shopping</label>
+
+          <p><strong>4. Where does Lucas usually play with his friends?</strong></p>
+          <label><input type="radio" name="q4" value="a"> a) At the beach</label>
+          <label><input type="radio" name="q4" value="b"> b) In the park near his house</label>
+          <label><input type="radio" name="q4" value="c"> c) At the mall</label>
+
+          <p><strong>5. Why does Lucas go to sleep at 9:00?</strong></p>
+          <label><input type="radio" name="q5" value="a"> a) Because he is bored</label>
+          <label><input type="radio" name="q5" value="b"> b) Because sleeping well helps him learn better</label>
+          <label><input type="radio" name="q5" value="c"> c) Because his sister tells him to</label>
+        </div>
+        <button class="exe-btn" onclick="checkQuiz()">Enviar Respuestas</button>
+        <div class="feedback" id="quizResult" style="background:#e8f4f8; border:1px solid #bce8f1; color:#31708f;"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</div><!-- /#app-screen -->
+
+<script>
+/* =====================================================================
+   ENGLISH FOR DOMINICAN — Sistema de Usuarios (Estudiante / Administrador)
+   ===================================================================== */
+const ADMIN_PASSWORD = "bernardinas2026"; // La maestra puede cambiar esta clave
+const STUDENTS_KEY = "efd_students_daily_routine";
+const SESSION_KEY = "efd_session";
+
+const ACTIVITY_LABELS = {
+  drag: "Arrastrar", fill: "Escribir", tf: "V/F",
+  match: "Emparejar", video: "Video", quiz: "Cuestionario"
+};
+const ACTIVITY_MAX = { drag: 5, fill: 5, tf: 4, match: 6, video: 3, quiz: 5 };
+
+function loadStudents(){
+  try { return JSON.parse(localStorage.getItem(STUDENTS_KEY)) || []; }
+  catch(e){ return []; }
+}
+function saveStudents(list){
+  localStorage.setItem(STUDENTS_KEY, JSON.stringify(list));
+}
+function studentKey(name, grade){
+  return (name.trim().toLowerCase() + "|" + (grade || "").trim().toLowerCase());
+}
+
+// Saves/updates a single activity score for the currently logged-in student
+function recordActivityResult(activityId, score, max){
+  const session = getSession();
+  if(!session || session.role !== "student") return;
+  const list = loadStudents();
+  const key = studentKey(session.name, session.grade);
+  let record = list.find(s => s.key === key);
+  if(!record){
+    record = { key, name: session.name, grade: session.grade, activities: {}, lastUpdated: "" };
+    list.push(record);
+  }
+  record.activities[activityId] = score;
+  record.name = session.name;
+  record.grade = session.grade;
+  record.lastUpdated = new Date().toLocaleString('es-DO');
+  saveStudents(list);
+}
+
+// ---------- Session handling ----------
+function getSession(){
+  try { return JSON.parse(sessionStorage.getItem(SESSION_KEY)); }
+  catch(e){ return null; }
+}
+function setSession(session){
+  sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+}
+function clearSession(){
+  sessionStorage.removeItem(SESSION_KEY);
+}
+
+function switchLoginTab(tab){
+  document.getElementById('tab-student').classList.toggle('active', tab === 'student');
+  document.getElementById('tab-admin').classList.toggle('active', tab === 'admin');
+  document.getElementById('pane-student').classList.toggle('active', tab === 'student');
+  document.getElementById('pane-admin').classList.toggle('active', tab === 'admin');
+}
+
+function studentLogin(){
+  const nameEl = document.getElementById('student-name');
+  const gradeEl = document.getElementById('student-grade');
+  const errorEl = document.getElementById('student-error');
+  const name = nameEl.value.trim();
+  if(!name){
+    errorEl.style.display = 'block';
+    return;
+  }
+  errorEl.style.display = 'none';
+  setSession({ role: 'student', name: name, grade: gradeEl.value.trim() });
+  showScreen('student');
+}
+
+function adminLogin(){
+  const passEl = document.getElementById('admin-password');
+  const errorEl = document.getElementById('admin-error');
+  if(passEl.value !== ADMIN_PASSWORD){
+    errorEl.style.display = 'block';
+    return;
+  }
+  errorEl.style.display = 'none';
+  setSession({ role: 'admin' });
+  showScreen('admin');
+}
+
+function logout(){
+  clearSession();
+  showScreen('login');
+}
+
+function showScreen(which){
+  document.getElementById('login-screen').style.display = which === 'login' ? 'flex' : 'none';
+  document.getElementById('app-screen').style.display = which === 'student' ? 'block' : 'none';
+  document.getElementById('admin-screen').style.display = which === 'admin' ? 'block' : 'none';
+
+  if(which === 'student'){
+    const session = getSession();
+    const info = document.getElementById('header-user-info');
+    if(info && session) info.textContent = `👦 ${session.name}${session.grade ? ' · ' + session.grade : ''}`;
+  }
+  if(which === 'admin'){
+    renderAdminDashboard();
+  }
+  if(which === 'login'){
+    // reset fields
+    document.getElementById('student-name').value = '';
+    document.getElementById('student-grade').value = '';
+    document.getElementById('admin-password').value = '';
+    document.getElementById('student-error').style.display = 'none';
+    document.getElementById('admin-error').style.display = 'none';
+    switchLoginTab('student');
+  }
+}
+
+// Restore session on load
+(function initSession(){
+  const session = getSession();
+  if(session && session.role === 'student') showScreen('student');
+  else if(session && session.role === 'admin') showScreen('admin');
+  else showScreen('login');
+})();
+
+// Allow Enter key to submit login forms
+document.getElementById('student-name').addEventListener('keydown', e => { if(e.key === 'Enter') studentLogin(); });
+document.getElementById('student-grade').addEventListener('keydown', e => { if(e.key === 'Enter') studentLogin(); });
+document.getElementById('admin-password').addEventListener('keydown', e => { if(e.key === 'Enter') adminLogin(); });
+
+/* ---------- Admin dashboard rendering ---------- */
+function scoreClass(score, max){
+  const pct = score / max;
+  if(pct >= 0.8) return 'score-good';
+  if(pct >= 0.5) return 'score-mid';
+  return 'score-low';
+}
+
+function renderAdminDashboard(){
+  const list = loadStudents();
+  const tbody = document.getElementById('students-tbody');
+  const summary = document.getElementById('admin-summary');
+  const wrap = document.getElementById('students-table-wrap');
+
+  const totalMax = Object.values(ACTIVITY_MAX).reduce((a,b) => a+b, 0);
+
+  if(list.length === 0){
+    wrap.innerHTML = '<div class="no-students">Todavía no hay resultados de estudiantes. Cuando un estudiante complete actividades, aparecerán aquí.</div>';
+  } else {
+    wrap.innerHTML = `<table id="students-table"><thead><tr>
+      <th>Estudiante</th><th>Curso</th><th>Arrastrar</th><th>Escribir</th><th>V/F</th>
+      <th>Emparejar</th><th>Video</th><th>Cuestionario</th><th>Total</th><th>Última actividad</th>
+    </tr></thead><tbody id="students-tbody"></tbody></table>`;
+    const tb = document.getElementById('students-tbody');
+
+    list.sort((a,b) => (b.lastUpdated || '').localeCompare(a.lastUpdated || ''));
+
+    list.forEach(record => {
+      let total = 0;
+      const cells = Object.keys(ACTIVITY_MAX).map(act => {
+        const s = record.activities[act];
+        if(s === undefined) return '<td>—</td>';
+        total += s;
+        return `<td><span class="score-pill ${scoreClass(s, ACTIVITY_MAX[act])}">${s}/${ACTIVITY_MAX[act]}</span></td>`;
+      }).join('');
+      const row = document.createElement('tr');
+      row.innerHTML = `<td><strong>${record.name}</strong></td><td>${record.grade || '—'}</td>${cells}
+        <td><span class="score-pill ${scoreClass(total, totalMax)}">${total}/${totalMax}</span></td>
+        <td>${record.lastUpdated || '—'}</td>`;
+      tb.appendChild(row);
+    });
+  }
+
+  const completedCount = list.filter(r => Object.keys(r.activities).length === Object.keys(ACTIVITY_MAX).length).length;
+  summary.innerHTML = `
+    <div class="summary-card"><div class="num">${list.length}</div><div class="lbl">Estudiantes registrados</div></div>
+    <div class="summary-card"><div class="num">${completedCount}</div><div class="lbl">Completaron todo</div></div>
+  `;
+}
+
+function exportCSV(){
+  const list = loadStudents();
+  if(list.length === 0){ alert('No hay resultados para exportar todavía.'); return; }
+  const headers = ['Estudiante','Curso', ...Object.values(ACTIVITY_LABELS), 'Total', 'Última actividad'];
+  const totalMax = Object.values(ACTIVITY_MAX).reduce((a,b) => a+b, 0);
+  const rows = list.map(record => {
+    let total = 0;
+    const acts = Object.keys(ACTIVITY_MAX).map(act => {
+      const s = record.activities[act];
+      if(s !== undefined) total += s;
+      return s !== undefined ? s : '';
+    });
+    return [record.name, record.grade || '', ...acts, `${total}/${totalMax}`, record.lastUpdated || ''];
+  });
+  const csvContent = [headers, ...rows]
+    .map(r => r.map(cell => `"${String(cell).replace(/"/g,'""')}"`).join(','))
+    .join('\n');
+  const blob = new Blob(["\uFEFF" + csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `English_For_Dominican_resultados_${new Date().toISOString().slice(0,10)}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function clearAllData(){
+  if(!confirm('¿Seguro que deseas borrar TODOS los resultados de los estudiantes? Esta acción no se puede deshacer.')) return;
+  localStorage.removeItem(STUDENTS_KEY);
+  renderAdminDashboard();
+}
+
+// eXeLearning-style single-node navigation: one click = one section visible
+document.querySelectorAll('#nav-sidebar a').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    e.preventDefault();
+    const targetId = this.getAttribute('href').substring(1);
+    const targetEl = document.getElementById(targetId);
+    if (!targetEl) return;
+
+    document.querySelectorAll('.node-section').forEach(sec => sec.classList.remove('active-section'));
+    targetEl.classList.add('active-section');
+
+    document.querySelectorAll('#nav-sidebar a').forEach(a => a.classList.remove('active'));
+    this.classList.add('active');
+
+    document.getElementById('main-content').scrollTop = 0;
+    window.scrollTo(0, 0);
+  });
+});
+
+// Drag and Drop Logic
+let draggedWord = null;
+document.querySelectorAll('.word').forEach(word => {
+  word.addEventListener('dragstart', e => { draggedWord = e.target; });
+});
+document.querySelectorAll('.dropzone').forEach(zone => {
+  zone.addEventListener('dragover', e => e.preventDefault());
+  zone.addEventListener('drop', e => {
+    e.preventDefault();
+    if(draggedWord){
+      zone.textContent = draggedWord.dataset.word;
+      zone.dataset.filled = draggedWord.dataset.word;
+      draggedWord.style.visibility = 'hidden';
+    }
+  });
+});
+
+// Text to Speech Function (Ajustado para niños de primaria)
+function speak(text){
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-US';
+  utter.rate = 0.85;
+  speechSynthesis.speak(utter);
+}
+function stopSpeak(){
+  speechSynthesis.cancel();
+}
+
+// Listen and Repeat: speaks the sentence, then says "Repeat" so students can practice aloud.
+// Clicking again (Play Again) replays the same sequence.
+function listenAndRepeat(text){
+  speechSynthesis.cancel();
+  const utter1 = new SpeechSynthesisUtterance(text);
+  utter1.lang = 'en-US';
+  utter1.rate = 0.85;
+  utter1.onend = () => {
+    const utter2 = new SpeechSynthesisUtterance('Repeat');
+    utter2.lang = 'en-US';
+    utter2.rate = 0.85;
+    speechSynthesis.speak(utter2);
+  };
+  speechSynthesis.speak(utter1);
+}
+
+// Validation Functions
+function checkDrag(){
+  const zones = document.querySelectorAll('.dropzone'); let correct = 0;
+  zones.forEach(z => {
+    z.classList.remove('correct','incorrect');
+    if(z.dataset.filled === z.dataset.answer){ z.classList.add('correct'); correct++; }
+    else { z.classList.add('incorrect'); }
+  });
+  const res = document.getElementById('dragResult');
+  res.style.display = 'block';
+  res.textContent = `Puntuación: ${correct} de ${zones.length} correctas.`;
+  recordActivityResult('drag', correct, zones.length);
+}
+function resetDrag(){
+  document.querySelectorAll('.dropzone').forEach(z => {
+    z.textContent = '______'; z.dataset.filled = ''; z.classList.remove('correct','incorrect');
+  });
+  document.querySelectorAll('.word').forEach(w => w.style.visibility = 'visible');
+  document.getElementById('dragResult').style.display = 'none';
+}
+
+function checkFill(){
+  const answers = {b1:'wake', b2:'brushes', b3:'goes', b4:'eat', b5:'do'};
+  let correct = 0;
+  Object.keys(answers).forEach(id => {
+    const el = document.getElementById(id);
+    el.classList.remove('correct','incorrect');
+    if(el.value.trim().toLowerCase() === answers[id]){ el.classList.add('correct'); correct++; }
+    else { el.classList.add('incorrect'); }
+  });
+  const res = document.getElementById('fillResult');
+  res.style.display = 'block';
+  res.textContent = `Puntuación: ${correct} de 5 correctas.`;
+  recordActivityResult('fill', correct, 5);
+}
+function resetFill(){
+  ['b1','b2','b3','b4','b5'].forEach(id => {
+    const el = document.getElementById(id); el.value = ''; el.classList.remove('correct','incorrect');
+  });
+  document.getElementById('fillResult').style.display = 'none';
+}
+
+function checkTF(){
+  const answers = {tf1:'f', tf2:'t', tf3:'f', tf4:'t'};
+  let correct = 0;
+  Object.keys(answers).forEach(id => {
+    const el = document.getElementById(id);
+    el.classList.remove('correct','incorrect');
+    if(el.value === answers[id]){ el.classList.add('correct'); correct++; }
+    else if (el.value !== "") { el.classList.add('incorrect'); }
+  });
+  const res = document.getElementById('tfResult');
+  res.style.display = 'block';
+  res.textContent = `Puntuación: ${correct} de 4 correctas.`;
+  recordActivityResult('tf', correct, 4);
+}
+function resetTF(){
+  ['tf1','tf2','tf3','tf4'].forEach(id => {
+    const el = document.getElementById(id); el.value = ''; el.classList.remove('correct','incorrect');
+  });
+  document.getElementById('tfResult').style.display = 'none';
+}
+
+function checkMatch(){
+  const answers = {m1:'morning', m2:'afternoon', m3:'afternoon', m4:'night', m5:'morning', m6:'night'};
+  let correct = 0;
+  Object.keys(answers).forEach(id => {
+    const el = document.getElementById(id);
+    el.classList.remove('correct','incorrect');
+    if(el.value === answers[id]){ el.classList.add('correct'); correct++; }
+    else if (el.value !== "") { el.classList.add('incorrect'); }
+  });
+  const res = document.getElementById('matchResult');
+  res.style.display = 'block';
+  res.textContent = `Puntuación: ${correct} de 6 correctas.`;
+  recordActivityResult('match', correct, 6);
+}
+function resetMatch(){
+  ['m1','m2','m3','m4','m5','m6'].forEach(id => {
+    const el = document.getElementById(id); el.value = ''; el.classList.remove('correct','incorrect');
+  });
+  document.getElementById('matchResult').style.display = 'none';
+}
+
+function checkVideo(){
+  let score = 0;
+  if(document.querySelector('input[name="v1"]:checked')?.value === 'b') score++;
+  if(document.querySelector('input[name="v2"]:checked')?.value === 'c') score++;
+  if(document.querySelector('input[name="v3"]:checked')?.value === 'a') score++;
+  const res = document.getElementById('videoResult');
+  res.style.display = 'block';
+  res.textContent = `Has obtenido ${score} de 3 respuestas correctas.`;
+  recordActivityResult('video', score, 3);
+}
+function resetVideo(){
+  document.querySelectorAll('input[name="v1"], input[name="v2"], input[name="v3"]').forEach(el => el.checked = false);
+  document.getElementById('videoResult').style.display = 'none';
+}
+
+function checkQuiz(){
+  let score = 0;
+  if(document.querySelector('input[name="q1"]:checked')?.value === 'b') score++;
+  if(document.querySelector('input[name="q2"]:checked')?.value === 'b') score++;
+  if(document.querySelector('input[name="q3"]:checked')?.value === 'a') score++;
+  if(document.querySelector('input[name="q4"]:checked')?.value === 'b') score++;
+  if(document.querySelector('input[name="q5"]:checked')?.value === 'b') score++;
+  const res = document.getElementById('quizResult');
+  res.style.display = 'block';
+  res.textContent = `Has obtenido ${score} de 5 respuestas correctas.`;
+  recordActivityResult('quiz', score, 5);
+}
+</script>
+</body>
+</html>
